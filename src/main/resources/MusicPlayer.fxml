@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.canvas.Canvas?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.MusicPlayerController"
+            prefWidth="1280"
+            prefHeight="720"
+            minWidth="1000"
+            minHeight="650"
+            styleClass="app-root">
+
+    <left>
+        <VBox prefWidth="200"
+              minWidth="170"
+              spacing="14"
+              styleClass="left-panel">
+            <padding>
+                <Insets top="18" left="14" right="14" bottom="14"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <ImageView fitWidth="28" fitHeight="28"
+                           preserveRatio="true">
+                    <image>
+                        <Image url="@icons/music-library.png"/>
+                    </image>
+                </ImageView>
+                <Label text="EchoBeat" styleClass="brand-title"/>
+            </HBox>
+
+            <TextField fx:id="searchField"
+                       promptText="Search your music..."
+                       styleClass="search-box"/>
+
+            <VBox spacing="5">
+                <Label text="YOUR SPACE" styleClass="small-heading"/>
+
+
+                <Button fx:id="playlistsNavButton"
+                        text="☷    Playlists"
+                        maxWidth="Infinity"
+                        onAction="#showPlaylists"
+                        styleClass="nav-button"/>
+
+                <Button text="＋    Create Playlist"
+                        maxWidth="Infinity"
+                        onAction="#createPlaylist"
+                        styleClass="nav-button"/>
+
+                <Button fx:id="libraryButton"
+                        text="♫    Library"
+                        maxWidth="Infinity"
+                        onAction="#showLibrary"
+                        styleClass="nav-button, nav-button-active"/>
+
+                <Button fx:id="favoritesNavButton"
+                        text="♡    Favorites"
+                        maxWidth="Infinity"
+                        onAction="#showFavorites"
+                        styleClass="nav-button"/>
+                <Button fx:id="recentlyPlayedNavButton"
+                        text="◷    Recently Played"
+                        maxWidth="Infinity"
+                        onAction="#showRecentlyPlayed"
+                        styleClass="nav-button"/>
+                <Button text="♫    Now Playing"
+                        maxWidth="Infinity"
+                        onAction="#showNowPlaying"
+                        styleClass="nav-button"/>
+                <Button fx:id="exploreNavButton"
+                        text="✧    Explore"
+                        maxWidth="Infinity"
+                        onAction="#showExplore"
+                        styleClass="nav-button"/>
+            </VBox>
+
+            <Separator/>
+
+            <Label text="NOW PLAYING"
+                   styleClass="small-heading"/>
+
+            <StackPane minHeight="105"
+                       prefHeight="125"
+                       maxHeight="135"
+                       styleClass="mini-art-card">
+                <Label text="♫" styleClass="art-placeholder"/>
+
+                <ImageView fx:id="miniAlbumArt"
+                           fitWidth="112"
+                           fitHeight="112"
+                           preserveRatio="true"
+                           smooth="true"/>
+            </StackPane>
+
+            <Label fx:id="miniSongName"
+                   text="Nothing Playing"
+                   wrapText="true"
+                   styleClass="mini-song-title"/>
+
+            <Label text="Your music, your mood."
+                   wrapText="true"
+                   styleClass="muted-text"/>
+
+            <Pane VBox.vgrow="ALWAYS" minHeight="0"/>
+
+            <Label text="ECHOBEAT  •  LOCAL MUSIC"
+                   styleClass="sidebar-footer"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox   fx:id="centerPanel"
+                spacing="12"
+              styleClass="center-panel"
+              fillWidth="true">
+            <padding>
+                <Insets top="16" right="18" bottom="12" left="18"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="3">
+                    <Label text="Your listening space"
+                           styleClass="main-title"/>
+                    <Label text="Every track has a story."
+                           styleClass="subtitle"/>
+                </VBox>
+
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button fx:id="backToPlaylistsButton"
+                        text="← Back to Playlists"
+                        onAction="#backToPlaylists"
+                        visible="false"
+                        managed="false"
+                        styleClass="nav-button"/>
+
+                <Button text="＋  Open Folder"
+                        onAction="#openFolder"
+                        styleClass="primary-button"/>
+            </HBox>
+
+            <Separator/>
+
+            <VBox alignment="CENTER"
+                  spacing="16"
+                  VBox.vgrow="ALWAYS"
+                  minHeight="0">
+
+                <StackPane fx:id="albumCard"
+                           styleClass="album-card"
+                           maxWidth="280"
+                           maxHeight="280"
+                           minWidth="175"
+                           minHeight="175"
+                           prefWidth="270"
+                           prefHeight="270">
+                    <VBox alignment="CENTER" spacing="8">
+                        <Label text="♫" styleClass="art-placeholder"/>
+                        <Label text="YOUR SOUNDTRACK" styleClass="art-caption"/>
+                    </VBox>
+                    <ImageView fx:id="albumArt"
+                               fitWidth="240"
+                               fitHeight="240"
+                               preserveRatio="true"
+                               smooth="true"/>
+                </StackPane>
+
+                <VBox alignment="CENTER" spacing="9">
+
+                    <!-- Song information -->
+                    <VBox alignment="CENTER"
+                          spacing="4"
+                          maxWidth="450">
+
+                        <Label fx:id="songName"
+                               text="Welcome to EchoBeat"
+                               wrapText="true"
+                               maxWidth="450"
+                               alignment="CENTER"
+                               styleClass="song-title"/>
+
+                        <Label fx:id="artistName"
+                               text="Choose a folder to start listening"
+                               wrapText="true"
+                               maxWidth="450"
+                               alignment="CENTER"
+                               styleClass="artist-title"/>
+                    </VBox>
+
+                    <!-- Centered action buttons -->
+                    <HBox alignment="CENTER" spacing="14">
+
+                        <Button fx:id="favoriteButton"
+                                text="♡"
+                                onAction="#toggleFavorite"
+                                styleClass="transport-button"
+                                accessibleText="Add to favorites">
+                            <tooltip>
+                                <Tooltip text="Add to favorites"/>
+                            </tooltip>
+                        </Button>
+
+                        <Button fx:id="removeFromPlaylistButton"
+                                text="−"
+                                onAction="#removeSongFromPlaylist"
+                                styleClass="transport-button"
+                                accessibleText="Remove from playlist">
+                            <tooltip>
+                                <Tooltip text="Remove song from playlist"/>
+                            </tooltip>
+                        </Button>
+
+                        <Button fx:id="addToPlaylistButton"
+                                text="＋"
+                                onAction="#addCurrentSongToPlaylist"
+                                styleClass="transport-button"
+                                accessibleText="Add to playlist">
+                            <tooltip>
+                                <Tooltip text="Add to playlist"/>
+                            </tooltip>
+                        </Button>
+
+                    </HBox>
+                </VBox>
+
+                <!-- LIVE AUDIO VISUALIZER -->
+                <StackPane fx:id="visualizerContainer"
+                           maxWidth="500"
+                           minHeight="64"
+                           prefHeight="64"
+                           maxHeight="64"
+                           styleClass="visualizer-container">
+                    <Canvas fx:id="audioVisualizer"
+                            width="460"
+                            height="54"/>
+                </StackPane>
+
+                <VBox spacing="4"
+                      maxWidth="620"
+                      fillWidth="true">
+                    <Slider fx:id="progressSlider"
+                            min="0"
+                            max="100"
+                            maxWidth="Infinity"
+                            styleClass="progress-slider"/>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label fx:id="currentTime"
+                               text="00:00"
+                               styleClass="time-label"/>
+
+                        <Pane HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="totalTime"
+                               text="00:00"
+                               styleClass="time-label"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="8"
+                  styleClass="hint-bar">
+                <Label text="♫" styleClass="hint-icon"/>
+                <Label text="Your next favorite track is one click away."
+                       styleClass="hint-text"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox prefWidth="220"
+              minWidth="180"
+              spacing="12"
+              styleClass="right-panel">
+            <padding>
+                <Insets top="18" left="14" right="14" bottom="14"/>
+            </padding>
+
+            <VBox spacing="4">
+                <Label text="Up next"
+                       styleClass="queue-title"/>
+                <Label text="Your current music queue"
+                       styleClass="subtitle"/>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="PLAYING QUEUE"
+                       styleClass="small-heading"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label text="♫" styleClass="hint-icon"/>
+            </HBox>
+
+            <ListView fx:id="playlistView"
+                      VBox.vgrow="ALWAYS"
+                      styleClass="queue-list"
+                      minHeight="0">
+                <placeholder>
+                    <Label fx:id="emptyStateLabel"
+                           text="Open a folder to add music"
+                           wrapText="true"
+                           styleClass="muted-text, empty-state-label"/>
+                </placeholder>
+            </ListView>
+
+            <Label text="Tip: select a track to play it."
+                   wrapText="true"
+                   styleClass="muted-text"/>
+        </VBox>
+    </right>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT"
+              spacing="16"
+              minHeight="68"
+              styleClass="player-bar">
+            <padding>
+                <Insets top="8" left="16" right="16" bottom="8"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="10"
+                  minWidth="170"
+                  prefWidth="210"
+                  maxWidth="260">
+
+                <StackPane minWidth="46"
+                           minHeight="46"
+                           maxWidth="46"
+                           maxHeight="46"
+                           styleClass="bottom-art-card">
+                    <Label text="♫"
+                           styleClass="bottom-art-placeholder"/>
+
+                    <ImageView fx:id="bottomAlbumArt"
+                               fitWidth="44"
+                               fitHeight="44"
+                               preserveRatio="true"/>
+                </StackPane>
+
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label fx:id="bottomSongName"
+                           text="No Song Playing"
+                           maxWidth="220"
+                           styleClass="bottom-song-title"/>
+
+                    <Label fx:id="bottomArtistName"
+                           text="Ready when you are"
+                           maxWidth="220"
+                           styleClass="bottom-artist-title"/>
+                </VBox>
+            </HBox>
+
+            <Pane HBox.hgrow="ALWAYS" minWidth="0"/>
+
+            <HBox alignment="CENTER" spacing="6">
+                <Button fx:id="shuffleButton"
+                        text="⤨"
+                        onAction="#toggleShuffle"
+                        styleClass="transport-button"
+                        accessibleText="Shuffle">
+                    <tooltip>
+                        <Tooltip text="Shuffle off"/>
+                    </tooltip>
+                </Button>
+
+                <Button fx:id="previousButton"
+                        text="|◀"
+                        onAction="#previousSong"
+                        styleClass="transport-button"
+                        accessibleText="Previous track">
+                    <tooltip>
+                        <Tooltip text="Previous track"/>
+                    </tooltip>
+                </Button>
+
+                <Button fx:id="playPauseButton"
+                        text="▶"
+                        onAction="#togglePlayPause"
+                        styleClass="play-button"
+                        accessibleText="Play or pause">
+                    <tooltip>
+                        <Tooltip text="Play / resume"/>
+                    </tooltip>
+                </Button>
+
+                <Button fx:id="nextButton"
+                        text="▶|"
+                        onAction="#nextSong"
+                        styleClass="transport-button"
+                        accessibleText="Next track">
+                    <tooltip>
+                        <Tooltip text="Next track"/>
+                    </tooltip>
+                </Button>
+
+                <Button fx:id="repeatButton"
+                        text="↻"
+                        onAction="#toggleRepeat"
+                        styleClass="transport-button"
+                        accessibleText="Repeat current track">
+                    <tooltip>
+                        <Tooltip text="Repeat current track off"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+
+            <Pane HBox.hgrow="ALWAYS" minWidth="4"/>
+
+            <HBox alignment="CENTER"
+                  spacing="8"
+                  minWidth="110"
+                  prefWidth="150">
+                <Label text="♫" styleClass="volume-icon"/>
+
+                <Slider fx:id="volumeSlider"
+                        min="0"
+                        max="1"
+                        value="0.7"
+                        maxWidth="150"
+                        prefWidth="125"
+                        styleClass="volume-slider"/>
+            </HBox>
+        </HBox>
+    </bottom>
+</BorderPane>
